@@ -22,7 +22,7 @@ Supported django CMS versions:
 
 To install with the package manager, run:
 
-    $ poetry add giant-news
+    $ uv add giant-news
 
 You should then add `"giant_news", "easy_thumbnails" and "filer"` to the `INSTALLED_APPS` in your settings file.
 The detail pages in this app use plugins which are not contained within this app. It is recommended that you include a set of plugins in your project, or use the `giant-plugins` app.
@@ -139,17 +139,13 @@ If you want to customize the urls to include a different path and/or templates, 
 
 ## Getting setup
 
-To get started with local development of this library, you will need access to poetry (or another venv manager). You can set up a virtual environment with poetry by running:
+To get started with local development of this library, you will need access to uv. uv reads the Python version from `.python-version`; you can change it for the virtual environment by using:
 
-    $ poetry shell
+    $ uv python pin 3.x
 
-Note: You can update which version of python poetry will use for the virtualenv by using:
+and install all the required dependencies (seen in the pyproject.toml file) into a virtual environment with:
 
-    $ poetry env use 3.x
-
-and install all the required dependencies (seen in the pyproject.toml file) with:
-
-    $ poetry install
+    $ uv sync --all-extras
 
 
 ## Management commands
@@ -162,9 +158,9 @@ From here you can run all the standard Django management commands such as `djang
 
 ## Testing
 
-This library uses Pytest in order to run its tests. You can do this (inside the shell) by running:
+This library uses Pytest in order to run its tests. You can do this by running:
 
-    $ pytest -v
+    $ uv run pytest -v
 
 where `-v` is to run in verbose mode which, while not necessary, will show which tests errored/failed/passed a bit more clearly. 
 
@@ -175,12 +171,12 @@ This is so that the package can be published without running into version number
 
 ## Publishing
 
-Publishing a package with poetry is incredibly easy. Once you have checked that the version number has been updated (not the same as a previous version) then you only need to run two commands.
+Publishing a package with uv is incredibly easy. Once you have checked that the version number has been updated (not the same as a previous version) then you only need to run two commands.
 
-    $ `poetry build`
+    $ `uv build`
 
 will package the project up for you into a way that can be published.
 
-To publish the package, you need the PyPI API key (beginning with `pypi-`), which is in the company password manager. We then publish, using the username `__token__` and the API key:
+To publish the package, you need the PyPI API key (beginning with `pypi-`), which is in the company password manager. We then publish, using the API key as the token:
 
-    $ `poetry publish -u __token__ -p pypi-XXXXXXXXXXXXXXXXXXXXXXXX`
+    $ `uv publish --token pypi-XXXXXXXXXXXXXXXXXXXXXXXX`
