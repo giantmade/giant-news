@@ -1,11 +1,10 @@
+from django.contrib.auth.models import User
 from django.test import Client, RequestFactory
 from django.urls import reverse
 from django.utils import timezone
-from django.contrib.auth.models import User
+import pytest
 
 from giant_news import models, views
-
-import pytest
 
 
 @pytest.mark.django_db

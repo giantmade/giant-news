@@ -1,5 +1,4 @@
 from django.contrib.sitemaps import Sitemap
-
 import swapper
 
 Article = swapper.load_model("giant_news", "Article")

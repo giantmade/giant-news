@@ -1,5 +1,6 @@
-import pytest
 from django.db.models import Q
+import pytest
+
 from giant_news import forms
 
 
