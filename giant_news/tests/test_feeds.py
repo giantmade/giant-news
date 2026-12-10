@@ -3,8 +3,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.feedgenerator import Atom1Feed
 
-from giant_news import models
-from giant_news import feeds
+from giant_news import feeds, models
 
 
 @override_settings(NEWS_FEED_TITLE="Giant News RSS Feed")

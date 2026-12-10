@@ -1,14 +1,13 @@
+from cms.models import PlaceholderField
+from cms.plugin_rendering import ContentRenderer
 from django.db import models
 from django.test import RequestFactory
 from django.urls import reverse
 from django.utils.functional import cached_property
 from django.utils.html import strip_tags
-
-import swapper
-from cms.models import PlaceholderField
-from cms.plugin_rendering import ContentRenderer
 from filer.fields.image import FilerImageField
 from mixins.models import PublishingMixin, PublishingQuerySetMixin, TimestampMixin
+import swapper
 
 __all__ = [
     "AbstractArticle",
@@ -27,7 +26,6 @@ def _default_author():
 
 
 class NameAndSlugAbstract(TimestampMixin):
-
     name = models.CharField(max_length=255)
     slug = models.SlugField(max_length=255, unique=True)
 
@@ -56,7 +54,9 @@ class Author(NameAndSlugAbstract):
 
     is_default = models.BooleanField(default=False)
     external_url = models.URLField(
-        default="", blank=True, help_text="Add additional link to connect author to a social media account e.g. LinkedIn."
+        default="",
+        blank=True,
+        help_text="Add additional link to connect author to a social media account e.g. LinkedIn.",
     )
 
 
@@ -99,9 +99,7 @@ class AbstractArticle(TimestampMixin, PublishingMixin):
     )
 
     intro = models.CharField(max_length=255)
-    content = PlaceholderField(
-        slotname="content", related_name="%(app_label)s_%(class)ss"
-    )
+    content = PlaceholderField(slotname="content", related_name="%(app_label)s_%(class)ss")
     tags = models.ManyToManyField(
         to=Tag, verbose_name="Tags", related_name="%(app_label)s_%(class)s_tags"
     )

@@ -1,9 +1,7 @@
+from django.views.generic import DetailView, ListView
 import swapper
 
-from django.views.generic import DetailView, ListView
-
 from giant_news import forms
-
 
 Article = swapper.load_model("giant_news", "Article")
 

@@ -1,11 +1,8 @@
+from cms.models import CMSPlugin
+from django.db import models
 import swapper
 
-from django.db import models
-
-from cms.models import CMSPlugin
-
-from giant_news.models import Tag, Category
-
+from giant_news.models import Category, Tag
 
 __all__ = ["RelatedArticlePlugin", "RelatedArticleCardPlugin"]
 

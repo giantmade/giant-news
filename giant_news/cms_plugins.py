@@ -1,7 +1,7 @@
 from cms.plugin_base import CMSPluginBase
 from cms.plugin_pool import plugin_pool
 
-from giant_news.models.plugin import RelatedArticlePlugin, RelatedArticleCardPlugin
+from giant_news.models.plugin import RelatedArticleCardPlugin, RelatedArticlePlugin
 
 __all__ = ["RelatedArticlePlugin", "RelatedArticleCardPlugin"]
 
